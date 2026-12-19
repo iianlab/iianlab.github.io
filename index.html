@@ -6,13 +6,13 @@
 <title>主页 - 工业智能自主网络技术创新应用实验室</title>
 <meta name="description" content="沈阳工业大学工业智能自主网络技术创新应用实验室（I²AN Lab）主页">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body class="home">
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html">
-      <img src="assets/logo.svg" alt="实验室标志">
+      <img src="assets/logo-transparent.png" alt="实验室标志">
       <span class="brand-text">
         <span class="abbr">I<sup>2</sup>AN课题组</span>
         <span class="full" style="display:block">工业智能自主网络技术创新应用实验室</span>
@@ -29,7 +29,7 @@
     </nav>
   </div>
 </header>
-<section class="hero"><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">工业智能自主网络技术创新应用实验室（<strong>I<sup>2</sup>AN Lab</strong>）依托沈阳工业大学，围绕<strong>工业智能物联网及芯片技术、智能感知技术、工业5G技术、智能制造技术标准化</strong>等方向开展基础研究与工程应用，承担国家重点研发计划、国家自然科学基金及企业横向项目多项。实验室欢迎对工业智能、物联网与工业网络方向感兴趣的本科生与研究生加入。</p><div class="directions-line"><span>工业智能物联网及芯片技术</span><span>智能感知技术</span><span>工业5G技术</span><span>智能制造技术标准化</span></div><canvas id="net"></canvas></section>
+<section class="hero"><div class="stage3d" id="stage3d"><div class="ring r1"></div><div class="ring r2"></div><div class="logo3d">I<sup>2</sup>AN</div><div class="logo3d-sub">LABORATORY</div></div><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">工业智能自主网络技术创新应用实验室（<strong>I<sup>2</sup>AN Lab</strong>）依托沈阳工业大学，围绕<strong>工业智能物联网及芯片技术、智能感知技术、工业5G技术、智能制造技术标准化</strong>等方向开展基础研究与工程应用，承担国家重点研发计划、国家自然科学基金及企业横向项目多项。实验室欢迎对工业智能、物联网与工业网络方向感兴趣的本科生与研究生加入。</p><div class="directions-line"><span>工业智能物联网及芯片技术</span><span>智能感知技术</span><span>工业5G技术</span><span>智能制造技术标准化</span></div><canvas id="net"></canvas></section>
 
 <script>
 (function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
@@ -44,7 +44,11 @@ resize();addEventListener('resize',resize);
    if(d<19600){x.strokeStyle='rgba(120,175,235,'+(0.20*(1-d/19600))+')';x.lineWidth=1;
     x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
   x.fillStyle='rgba(175,210,248,.85)';x.beginPath();x.arc(a.x,a.y,a.r,0,6.283);x.fill();}
- requestAnimationFrame(tick);})();})();
+ requestAnimationFrame(tick);})();
+var st=document.getElementById('stage3d');
+if(st){addEventListener('mousemove',function(e){
+ var dx=(e.clientX/innerWidth-.5)*18,dy=(e.clientY/innerHeight-.5)*-12;
+ st.style.transform='rotateY('+dx+'deg) rotateX('+dy+'deg)';});}})();
 </script>
 </body>
 </html>
