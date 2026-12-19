@@ -17,7 +17,7 @@ group.add(letter([[0,0],[0.7,0],[0.7,0.35],[0.5,0.35],[0.5,2.05],[0.7,2.05],[0.7
 group.add(letter([[0,0],[0.45,0],[0.62,0.75],[1.38,0.75],[1.55,0],[2,0],[1.25,2.4],[0.75,2.4]],-0.15,1,[[0.78,1.05],[1.22,1.05],[1,1.75]]));
 group.add(letter([[0,0],[0.42,0],[0.42,1.55],[1.5,0],[1.95,0],[1.95,2.4],[1.53,2.4],[1.53,0.85],[0.45,2.4],[0,2.4]],2.15));
 var sup=letter([[0,0],[0.55,0],[0.55,0.22],[0.28,0.22],[0.55,0.55],[0.55,0.85],[0,0.85],[0,0.62],[0.3,0.62],[0,0.28]],-1.95,0.85); sup.position.y=0.95; group.add(sup);
-scene.add(group);
+group.scale.setScalar(1.45);scene.add(group);
 var ring=new THREE.Mesh(new THREE.TorusGeometry(4.6,0.035,16,140),new THREE.MeshStandardMaterial({color:0x7fb2e5,metalness:0.9,roughness:0.3}));
 ring.position.y=0.55;ring.rotation.x=Math.PI/2.25; scene.add(ring);
 var ring2=ring.clone(); ring2.scale.setScalar(1.12); ring2.position.y=0.55;ring2.rotation.x=Math.PI/1.9; ring2.rotation.y=0.4; scene.add(ring2);
@@ -28,16 +28,20 @@ var x=r*Math.sin(ph)*Math.cos(th),y=r*Math.cos(ph)*0.62,z=r*Math.sin(ph)*Math.si
 pos.set([x,y,z],i*3);pts.push(new THREE.Vector3(x,y,z));}
 var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
 var points=new THREE.Points(pg,new THREE.PointsMaterial({color:0xaad4ff,size:0.055,transparent:true,opacity:0.9}));
-scene.add(points);
+/* points removed */
 var lp=[];for(var i=0;i<N;i++)for(var j=i+1;j<N;j++)if(pts[i].distanceTo(pts[j])<1.55)lp.push(pts[i].x,pts[i].y,pts[i].z,pts[j].x,pts[j].y,pts[j].z);
 var lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(lp),3));
 var lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x4d86c4,transparent:true,opacity:0.28}));
-scene.add(lines);
+/* lines removed */
 var SN=420,spos=new Float32Array(SN*3),sdat=[];
 for(var i=0;i<SN;i++){var lane=(Math.floor(Math.random()*25)-12)*0.9;sdat.push({x:lane+(Math.random()-0.5)*0.25,y:(Math.random()-0.5)*13,z:-4-Math.random()*3,v:1.0+Math.random()*2.6});}
 var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(spos,3));
 var streams=new THREE.Points(sg,new THREE.PointsMaterial({color:0x7fd0ff,size:0.07,transparent:true,opacity:0.85}));
 /* streams removed: word rain on sides */
+var core=new THREE.Mesh(new THREE.IcosahedronGeometry(3.4,1),new THREE.MeshBasicMaterial({color:0x3d7ac2,wireframe:true,transparent:true,opacity:0.16}));
+core.position.y=0.55;scene.add(core);
+var glow=new THREE.Mesh(new THREE.CircleGeometry(3.1,48),new THREE.MeshBasicMaterial({color:0x2a6ac0,transparent:true,opacity:0.20}));
+glow.position.set(0,0.55,-2.2);scene.add(glow);
 var mx=0,my=0;addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;});
 var t0=performance.now();
 (function anim(now){requestAnimationFrame(anim);var t=(now-t0)/1000;
@@ -49,5 +53,5 @@ points.rotation.y=t*0.05;lines.rotation.y=t*0.05;
 camera.position.x=mx*1.4;camera.position.y=0.6-my*1.0;camera.lookAt(0,0,0);
 for(var i=0;i<SN;i++){var d=sdat[i];d.y-=d.v*0.016;if(d.y<-6.5)d.y=6.5;spos.set([d.x,d.y,d.z],i*3);}
 sg.attributes.position.needsUpdate=true;
-renderer.render(scene,camera);})(t0);
+core.rotation.y=t*0.12;core.rotation.x=t*0.07;renderer.render(scene,camera);})(t0);
 })();
