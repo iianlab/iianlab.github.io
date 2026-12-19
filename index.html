@@ -245,5 +245,16 @@ function trs(){tc.width=innerWidth;tc.height=innerHeight;}trs();addEventListener
  requestAnimationFrame(tt);})();
 })();
 </script>
-<script src="js/three.min.js"></script><script src="js/scene3d.js"></script></body>
+<script src="js/three.min.js"></script><script src="js/scene3d.js"></script><canvas id="wordRain" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
+<script>
+(function(){var c=document.getElementById('wordRain'),x=c.getContext('2d');var W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight;}rs();addEventListener('resize',rs);
+var words=['5G','智能感知','芯片','工业物联网','标准化','自主网络','数据流','边缘计算','传感器','智能制造','IIAN','信号','协议','节点'];
+var drops=[];for(var i=0;i<70;i++){var side=Math.random()<0.5;drops.push({x:side?Math.random()*W*0.24:W*0.76+Math.random()*W*0.24,y:Math.random()*H,v:0.5+Math.random()*1.6,w:words[Math.floor(Math.random()*words.length)],s:12+Math.random()*10});}
+(function anim(){requestAnimationFrame(anim);x.clearRect(0,0,W,H);
+for(var i=0;i<drops.length;i++){var d=drops[i];d.y+=d.v;if(d.y>H+40){d.y=-40;d.w=words[Math.floor(Math.random()*words.length)];}
+var fade=Math.sin(Math.PI*Math.min(Math.max(d.y/H,0),1));
+x.font=d.s+'px "Songti SC","SimSun",serif';x.fillStyle='rgba(140,195,250,'+(0.55*fade)+')';x.fillText(d.w,d.x,d.y);
+x.fillStyle='rgba(160,215,255,'+(0.8*fade)+')';x.fillRect(d.x-8,d.y-4,3,3);}
+})();})();
+</script></body>
 </html>
