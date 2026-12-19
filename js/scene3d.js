@@ -15,7 +15,7 @@ scene.add(new THREE.AmbientLight(0xbbd6ff,1.4));
 var key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(4,6,6); scene.add(key);
 var rim=new THREE.PointLight(0x33ccff,60); rim.position.set(-6,2,-3); scene.add(rim);
 var warm=new THREE.PointLight(0xff8866,25); warm.position.set(6,-3,2); scene.add(warm);
-var mat=new THREE.MeshPhysicalMaterial({color:0xeaf4ff,metalness:0.9,roughness:0.16,envMapIntensity:1.5,clearcoat:1,clearcoatRoughness:0.12,emissive:0x16365c,emissiveIntensity:0.5});
+var mat=new THREE.MeshPhysicalMaterial({color:0x8fb6dd,metalness:0.9,roughness:0.16,envMapIntensity:1.5,clearcoat:1,clearcoatRoughness:0.12,emissive:0x16365c,emissiveIntensity:0.5});
 function shape(pts){var s=new THREE.Shape();s.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)s.lineTo(pts[i][0],pts[i][1]);return s;}
 function letter(pts,x,scale,hole){var sh=shape(pts);if(hole){var h=new THREE.Path();h.moveTo(hole[0][0],hole[0][1]);for(var i=1;i<hole.length;i++)h.lineTo(hole[i][0],hole[i][1]);sh.holes.push(h);}var g=new THREE.ExtrudeGeometry(sh,{depth:0.55,bevelEnabled:true,bevelThickness:0.06,bevelSize:0.05,bevelSegments:3});g.center();var m=new THREE.Mesh(g,mat);m.position.x=x;m.scale.setScalar(scale||1);return m;}
 var group=new THREE.Group();
@@ -46,7 +46,7 @@ var streams=new THREE.Points(sg,new THREE.PointsMaterial({color:0x7fd0ff,size:0.
 /* streams removed: word rain on sides */
 var core=new THREE.Mesh(new THREE.IcosahedronGeometry(3.4,1),new THREE.MeshBasicMaterial({color:0x3d7ac2,wireframe:true,transparent:true,opacity:0.16}));
 core.position.y=0.55;
-var glow=new THREE.Mesh(new THREE.CircleGeometry(3.1,48),new THREE.MeshBasicMaterial({color:0x2a6ac0,transparent:true,opacity:0.20}));
+var glow=new THREE.Mesh(new THREE.CircleGeometry(3.1,48),new THREE.MeshBasicMaterial({color:0x2a6ac0,transparent:true,opacity:0.12}));
 glow.position.set(0,1.05,-2.2);scene.add(glow);
 var mx=0,my=0;addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;});
 var t0=performance.now();
