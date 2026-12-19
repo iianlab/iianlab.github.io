@@ -6,7 +6,7 @@ a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
 /* ===== 顶栏：左上角图标+缩写，导航靠右（仿 Peng 站） ===== */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar-inner{max-width:1200px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:28px}
+.topbar-inner{max-width:none;margin:0;padding:12px 40px;display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:12px;flex:none;color:inherit}
 .brand:hover{text-decoration:none}
 .brand img{width:54px;height:54px;display:block}
@@ -14,7 +14,7 @@ a:hover{text-decoration:underline}
 .brand-text .abbr{font-family:"Songti SC","SimSun",serif;font-size:23px;color:var(--blue-dark);letter-spacing:.5px}
 .brand-text .abbr sup{font-size:13px}
 .brand-text .full{font-size:12px;color:var(--muted);letter-spacing:2px;margin-top:2px}
-nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 34px}
+nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 44px}
 nav a{font-family:"Songti SC","SimSun",serif;font-size:18px;color:#222;padding:6px 2px}
 nav a:hover{color:var(--blue);text-decoration:none}
 nav a.active{color:var(--blue);font-weight:700}
@@ -25,7 +25,7 @@ body.home .brand-text .full{color:rgba(255,255,255,.72)}
 body.home nav a{color:#fff}
 body.home nav a.active{font-weight:700;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
 /* ===== 首页深色 Hero（仿 Peng 站主页一屏） ===== */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;color:#fff;padding:130px 24px 9vh;
+.hero{position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;color:#fff;padding:130px 24px 9vh;
  background:
   radial-gradient(ellipse 46% 62% at 50% 42%, rgba(64,130,210,.55), rgba(20,50,100,.25) 55%, rgba(6,14,28,0) 78%),
   radial-gradient(ellipse 30% 34% at 72% 38%, rgba(120,160,200,.28), rgba(6,14,28,0) 70%),
@@ -34,14 +34,22 @@ body.home nav a.active{font-weight:700;text-decoration:underline;text-underline-
 .hero .lab-en{font-size:14px;letter-spacing:1.6px;color:rgba(255,255,255,.78);margin:0 0 34px}
 .hero .intro{max-width:920px;font-family:"Songti SC","SimSun",serif;font-size:19px;line-height:1.95;text-align:left;margin:0}
 .hero .intro strong{color:#bcd6f5}
-.hero .scroll-hint{margin-top:44px;color:rgba(255,255,255,.6);font-size:13px;letter-spacing:3px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero>*{position:relative;z-index:1}
+.hero .lab-name{animation:fadeUp 1.1s ease both}
+.hero .lab-en{animation:fadeUp 1.1s .25s ease both}
+.hero .intro{animation:fadeUp 1.1s .5s ease both}
+.hero .directions-line{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;animation:fadeUp 1.1s .8s ease both}
+.hero .directions-line span{border:1px solid rgba(160,195,235,.45);color:#cfe2f7;padding:7px 18px;border-radius:999px;font-size:14px;letter-spacing:2px;background:rgba(20,50,95,.28)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero *{animation:none!important}}
 /* ===== 内页横幅与纸面 ===== */
 .page-head{background:linear-gradient(120deg,#d7e6f5,#eef4fa 55%,#d7e6f5);border-bottom:1px solid var(--line)}
 .page-head-inner{max-width:1200px;margin:0 auto;padding:40px 24px;text-align:center}
 .page-head h2{margin:0;font-family:"Songti SC","SimSun",serif;font-size:31px;letter-spacing:8px;color:var(--blue-dark)}
 .page-head p{margin:10px 0 0;color:var(--muted);font-size:14px;letter-spacing:1px}
-.paper{max-width:1080px;margin:0 auto;background:var(--paper);padding:42px 56px 58px;min-height:56vh;box-shadow:0 1px 8px rgba(16,47,92,.07)}
-.paper h3{font-family:"Songti SC","SimSun",serif;color:var(--blue-dark);font-size:22px;margin:36px 0 14px;padding-bottom:9px;border-bottom:2px solid var(--line)}
+.paper{max-width:1080px;margin:38px auto 0;background:var(--paper);padding:48px 60px 60px;border-top:3px solid var(--blue);min-height:56vh;box-shadow:0 1px 8px rgba(16,47,92,.07)}
+.paper h3{font-family:"Songti SC","SimSun",serif;color:var(--blue-dark);font-size:22px;margin:40px 0 16px;padding:2px 0 10px 14px;border-left:4px solid var(--blue);border-bottom:1px solid var(--line)}
 .paper h3:first-child{margin-top:0}
 p,li{line-height:1.95;font-size:16px}
 .lead{font-size:17px}
@@ -53,10 +61,10 @@ p,li{line-height:1.95;font-size:16px}
 .direction p{margin:0;color:#444;font-size:15px}
 .profile{display:flex;gap:38px;align-items:flex-start}
 .profile-photo{width:258px;flex:none;margin:0}
-.profile-photo img{width:100%;display:block;border:1px solid var(--line)}
+.profile-photo img{width:100%;display:block;border:1px solid var(--line);box-shadow:0 10px 26px rgba(16,47,92,.14)}
 .profile-photo figcaption{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
 .profile-main{flex:1;min-width:0}
-.profile-main h3{margin-top:0}
+.profile-main h3{margin-top:0;font-size:26px}
 .kv{width:100%;border-collapse:collapse;margin:14px 0}
 .kv th,.kv td{border-bottom:1px solid #e6edf5;padding:10px 12px;text-align:left;vertical-align:top;line-height:1.8}
 .kv th{width:112px;color:var(--blue-dark);font-weight:600;white-space:nowrap}
