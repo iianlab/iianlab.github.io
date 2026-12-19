@@ -34,8 +34,8 @@ body.home nav a.active{font-weight:700;text-decoration:underline;text-underline-
 .hero .lab-en{font-size:14px;letter-spacing:1.6px;color:rgba(255,255,255,.78);margin:0 0 34px}
 .hero .intro{max-width:860px;text-align:center;font-family:"Songti SC","SimSun",serif;font-size:19px;line-height:1.95;text-align:left;margin:0}
 .hero .intro strong{color:#bcd6f5}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero>*{position:relative;z-index:1}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero>*{position:relative;z-index:2}
 .hero .lab-name{animation:fadeUp 1.1s ease both}
 .hero .lab-en{animation:fadeUp 1.1s .25s ease both}
 .hero .intro{animation:fadeUp 1.1s .5s ease both}
