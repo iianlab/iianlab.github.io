@@ -6,7 +6,7 @@ a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
 /* ===== 顶栏：左上角图标+缩写，导航靠右（仿 Peng 站） ===== */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar-inner{max-width:none;margin:0;padding:12px 40px;display:flex;align-items:center;gap:28px}
+.topbar-inner{max-width:none;margin:0;padding:12px 24px;display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:12px;flex:none;color:inherit}
 .brand:hover{text-decoration:none}
 .brand img{width:54px;height:54px;display:block}
