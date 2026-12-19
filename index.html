@@ -6,7 +6,7 @@
 <title>主页 - 工业智能自主网络技术创新应用实验室</title>
 <meta name="description" content="沈阳工业大学工业智能自主网络技术创新应用实验室（I²AN Lab）主页">
 <link rel="icon" href="assets/logo-transparent.png" type="image/png">
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body class="home">
 <header class="topbar">
@@ -29,7 +29,7 @@
     </nav>
   </div>
 </header>
-<section class="hero"><div class="stage3d" id="stage3d"><div class="ring r1"></div><div class="ring r2"></div><div class="logo3d">I<sup>2</sup>AN</div><div class="logo3d-sub">LABORATORY</div></div><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">依托沈阳工业大学，聚焦工业智能物联网与芯片、智能感知、工业5G与智能制造标准化，开展基础研究与工程应用。欢迎本科生、硕士生与博士生加入。</p><div class="orbit-labels"><span class="ol ol1">工业智能物联网 · 芯片</span><span class="ol ol2">智能感知</span><span class="ol ol3">工业5G</span><span class="ol ol4">智能制造标准化</span></div><div class="corner corner-l">沈阳工业大学 · 人工智能学院</div><div class="corner corner-r">SHENYANG · CHINA</div><canvas id="net"></canvas></section>
+<section class="hero"><div class="stage3d" id="stage3d"><div class="ring r1"></div><div class="ring r2"></div><div class="logo3d-wrap" id="logo3dWrap"><div class="logo3d">I<sup>2</sup>AN</div></div><div class="logo3d-sub">LABORATORY</div><div class="drag-hint">拖 动 旋 转</div></div><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">依托沈阳工业大学，聚焦工业智能物联网与芯片、智能感知、工业5G与智能制造标准化，开展基础研究与工程应用。欢迎本科生、硕士生与博士生加入。</p><div class="orbit-labels"><span class="ol ol1">工业智能物联网 · 芯片</span><span class="ol ol2">智能感知</span><span class="ol ol3">工业5G</span><span class="ol ol4">智能制造标准化</span></div><div class="corner corner-l">沈阳工业大学 · 人工智能学院</div><div class="corner corner-r">SHENYANG · CHINA</div><canvas id="net"></canvas></section>
 <div class="scroll-wrap"></div>
 <script>
 (function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,stars=[],pts=[],mx=0,my=0,tx=0,ty=0;
@@ -63,6 +63,37 @@ var st=document.getElementById('stage3d');
 if(st){addEventListener('mousemove',function(e){
  var dx=(e.clientX/innerWidth-.5)*16,dy=(e.clientY/innerHeight-.5)*-10;
  st.style.transform='rotateY('+dx+'deg) rotateX('+dy+'deg)';});}
+var wrap=document.getElementById('logo3dWrap');
+if(wrap){for(var i=1;i<=14;i++){var L=document.createElement('div');L.className='logo3d-layer';
+ L.innerHTML='I<sup>2</sup>AN';L.style.transform='translateZ('+(-i*2.2)+'px)';
+ L.style.opacity=1-i*.045;wrap.appendChild(L);}
+ var dragging=false,sx=0,sy=0,ry=0,rx=0,try_=0,trx=0;
+ wrap.addEventListener('pointerdown',function(e){dragging=true;sx=e.clientX;sy=e.clientY;wrap.setPointerCapture(e.pointerId);});
+ addEventListener('pointermove',function(e){if(!dragging)return;
+  try_=Math.max(-55,Math.min(55,(e.clientX-sx)*.35));
+  trx=Math.max(-28,Math.min(28,-(e.clientY-sy)*.25));});
+ addEventListener('pointerup',function(){dragging=false;try_=0;trx=0;});
+ (function anim(){ry+=(try_-ry)*.07;rx+=(trx-rx)*.07;
+  wrap.style.transform='rotateY('+ry+'deg) rotateX('+rx+'deg)';
+  requestAnimationFrame(anim);})();}
+/* mouse light trail */
+var trail=[];
+addEventListener('pointermove',function(e){
+ for(var i=0;i<3;i++)trail.push({x:e.clientX+(Math.random()-.5)*14,y:e.clientY+(Math.random()-.5)*14,
+  vx:(Math.random()-.5)*.6,vy:-Math.random()*.8-.2,life:1,r:Math.random()*2.2+.8});
+ if(trail.length>240)trail.splice(0,trail.length-240);});
+var tc=document.createElement('canvas');tc.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:60';
+document.body.appendChild(tc);var tx2=tc.getContext('2d');
+function trs(){tc.width=innerWidth;tc.height=innerHeight;}trs();addEventListener('resize',trs);
+(function tt(){tx2.clearRect(0,0,tc.width,tc.height);
+ for(var i=trail.length-1;i>=0;i--){var q=trail[i];q.x+=q.vx;q.y+=q.vy;q.life-=.018;
+  if(q.life<=0){trail.splice(i,1);continue;}
+  var g=tx2.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*4);
+  g.addColorStop(0,'rgba(190,225,255,'+(.85*q.life)+')');
+  g.addColorStop(.4,'rgba(110,175,245,'+(.35*q.life)+')');
+  g.addColorStop(1,'rgba(80,140,230,0)');
+  tx2.fillStyle=g;tx2.beginPath();tx2.arc(q.x,q.y,q.r*4,0,6.283);tx2.fill();}
+ requestAnimationFrame(tt);})();
 })();
 </script>
 </body>
