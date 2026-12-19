@@ -5,11 +5,11 @@ var scene=new THREE.Scene();
 var camera=new THREE.PerspectiveCamera(42,2,0.1,100); camera.position.set(0,0.6,13);
 function resize(){var w=c.clientWidth,h=c.clientHeight;renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio,2));camera.aspect=w/h;camera.updateProjectionMatrix();}
 resize(); addEventListener('resize',resize);
-scene.add(new THREE.AmbientLight(0x88aaff,0.7));
+scene.add(new THREE.AmbientLight(0xbbd6ff,1.4));
 var key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(4,6,6); scene.add(key);
 var rim=new THREE.PointLight(0x33ccff,60); rim.position.set(-6,2,-3); scene.add(rim);
 var warm=new THREE.PointLight(0xff8866,25); warm.position.set(6,-3,2); scene.add(warm);
-var mat=new THREE.MeshStandardMaterial({color:0xcfe6ff,metalness:0.85,roughness:0.15,emissive:0x1a3a5f,emissiveIntensity:0.55});
+var mat=new THREE.MeshStandardMaterial({color:0xdcefff,metalness:0.35,roughness:0.28,emissive:0x2a5a8f,emissiveIntensity:0.7});
 function shape(pts){var s=new THREE.Shape();s.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)s.lineTo(pts[i][0],pts[i][1]);return s;}
 function letter(pts,x,scale){var g=new THREE.ExtrudeGeometry(shape(pts),{depth:0.55,bevelEnabled:true,bevelThickness:0.06,bevelSize:0.05,bevelSegments:3});g.center();var m=new THREE.Mesh(g,mat);m.position.x=x;m.scale.setScalar(scale||1);return m;}
 var group=new THREE.Group();
@@ -44,7 +44,7 @@ var t0=performance.now();
 group.rotation.y=Math.sin(t*0.55)*0.55+mx*0.5;
 group.rotation.x=Math.cos(t*0.55)*0.12-my*0.3;
 group.position.y=0.55+Math.sin(t*0.9)*0.14;
-ring.rotation.z=t*0.25;ring2.rotation.z=-t*0.18;
+ring.rotation.z=t*0.25;ring.rotation.y=Math.sin(t*0.4)*0.6;ring.rotation.x=Math.PI/2.25+Math.cos(t*0.33)*0.35;ring2.rotation.z=-t*0.18;ring2.rotation.y=Math.cos(t*0.36)*0.7;ring2.rotation.x=Math.PI/1.9+Math.sin(t*0.29)*0.4;
 points.rotation.y=t*0.05;lines.rotation.y=t*0.05;
 camera.position.x=mx*1.4;camera.position.y=0.6-my*1.0;camera.lookAt(0,0,0);
 for(var i=0;i<SN;i++){var d=sdat[i];d.x+=d.v*0.016;if(d.x>11)d.x=-11;spos.set([d.x,d.y,d.z],i*3);}
