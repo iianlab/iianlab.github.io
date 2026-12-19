@@ -1,7 +1,7 @@
 
 :root{--blue:#1b4f9c;--blue-dark:#102f5c;--navy:#0a1628;--ink:#222;--muted:#666;--line:#d7e3f0;--bg:#e9eff6;--paper:#fff}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--bg);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+body{margin:0;color:var(--ink);background:#fff;font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
 a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
 /* ===== 顶栏：左上角图标+缩写，导航靠右（仿 Peng 站） ===== */
@@ -46,7 +46,7 @@ body.home nav a.active{font-weight:700;text-decoration:underline;text-underline-
  background:linear-gradient(180deg,#ffffff 0%,#cfe4fb 38%,#6fa8dc 62%,#2c5f9e 100%);
  -webkit-background-clip:text;background-clip:text;color:transparent;
  text-shadow:0 1px 0 rgba(160,200,240,.0);
- filter:drop-shadow(0 3px 0 #1d4470) drop-shadow(0 6px 0 #16355a) drop-shadow(0 10px 0 #102845) drop-shadow(0 18px 26px rgba(0,0,0,.55));
+ filter:drop-shadow(0 2px 0 #2a5a94) drop-shadow(0 4px 0 #24507f) drop-shadow(0 6px 0 #1d4470) drop-shadow(0 8px 0 #183a61) drop-shadow(0 10px 0 #143153) drop-shadow(0 13px 0 #102845) drop-shadow(0 16px 0 #0c1f38) drop-shadow(0 26px 34px rgba(0,0,0,.65)) drop-shadow(0 0 42px rgba(90,160,240,.35));
  transform-style:preserve-3d;animation:sway 7s ease-in-out infinite}
 .logo3d sup{font-size:64px}
 .logo3d-sub{margin-top:16px;font-size:17px;letter-spacing:14px;color:rgba(190,216,246,.85);text-indent:14px}
@@ -63,10 +63,10 @@ body.home nav a.active{font-weight:700;text-decoration:underline;text-underline-
 .page-head-inner{max-width:1200px;margin:0 auto;padding:40px 24px;text-align:center}
 .page-head h2{margin:0;font-family:"Songti SC","SimSun",serif;font-size:31px;letter-spacing:8px;color:var(--blue-dark)}
 .page-head p{margin:10px 0 0;color:var(--muted);font-size:14px;letter-spacing:1px}
-.paper{max-width:1080px;margin:38px auto 0;background:var(--paper);padding:48px 60px 60px;border-top:3px solid var(--blue);min-height:56vh;box-shadow:0 1px 8px rgba(16,47,92,.07)}
-.paper h3{font-family:"Songti SC","SimSun",serif;color:var(--blue-dark);font-size:22px;margin:40px 0 16px;padding:2px 0 10px 14px;border-left:4px solid var(--blue);border-bottom:1px solid var(--line)}
+.paper{max-width:1280px;margin:0 auto;background:#fff;padding:72px 64px 90px;min-height:70vh}
+.paper h3{font-family:"Songti SC","SimSun",serif;color:var(--blue-dark);font-size:30px;letter-spacing:2px;margin:64px 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .paper h3:first-child{margin-top:0}
-p,li{line-height:1.95;font-size:16px}
+p,li{line-height:2.05;font-size:17px}
 .lead{font-size:17px}
 .muted{color:var(--muted)}
 .directions{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:20px 0 6px}
@@ -74,14 +74,14 @@ p,li{line-height:1.95;font-size:16px}
 .direction:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(16,47,92,.10)}
 .direction h4{margin:0 0 8px;font-size:17px;color:var(--blue-dark)}
 .direction p{margin:0;color:#444;font-size:15px}
-.profile{display:flex;gap:38px;align-items:flex-start}
-.profile-photo{width:258px;flex:none;margin:0}
+.profile{display:flex;gap:64px;align-items:flex-start}
+.profile-photo{width:330px;flex:none;margin:0}
 .profile-photo img{width:100%;display:block;border:1px solid var(--line);box-shadow:0 10px 26px rgba(16,47,92,.14)}
 .profile-photo figcaption{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
 .profile-main{flex:1;min-width:0}
-.profile-main h3{margin-top:0;font-size:26px}
+.profile-main h3{margin-top:0;font-size:40px}
 .kv{width:100%;border-collapse:collapse;margin:14px 0}
-.kv th,.kv td{border-bottom:1px solid #e6edf5;padding:10px 12px;text-align:left;vertical-align:top;line-height:1.8}
+.kv th,.kv td{border-bottom:1px solid #e6edf5;padding:16px 12px;font-size:17px;text-align:left;vertical-align:top;line-height:1.8}
 .kv th{width:112px;color:var(--blue-dark);font-weight:600;white-space:nowrap}
 .empty{border:1px dashed #b9cde4;background:#f7fafd;color:var(--muted);padding:28px;text-align:center;line-height:1.9}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
@@ -91,7 +91,7 @@ p,li{line-height:1.95;font-size:16px}
 .pub img{width:180px;height:auto;flex:none;border:1px solid var(--line)}
 .pub-body p{margin:0}
 .badge{display:inline-block;border:1px solid var(--blue);color:var(--blue);font-size:12px;padding:1px 8px;margin:6px 6px 0 0;border-radius:2px}
-footer{max-width:1200px;margin:0 auto;padding:26px 24px 38px;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+footer{max-width:1280px;border-top:1px solid var(--line);margin:0 auto;padding:26px 24px 38px;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
 /* ===== 首页滚动穿梭 ===== */
 body.home{background:#050d1a}
 .scroll-wrap{position:relative;z-index:1;background:linear-gradient(180deg,#050d1a,#081426 40%,#050d1a)}
@@ -115,6 +115,14 @@ body.home{background:#050d1a}
 .join h2{font-size:52px}
 .join .cta{display:inline-block;margin-top:26px;border:1px solid #7fb0e6;color:#fff;padding:14px 44px;letter-spacing:4px;font-size:16px;transition:background .3s}
 .join .cta:hover{background:#1b4f9c;text-decoration:none}
+.orbit-labels{position:absolute;inset:0;pointer-events:none;z-index:1}
+.ol{position:absolute;font-size:13px;letter-spacing:3px;color:rgba(175,210,248,.82);animation:floaty 6s ease-in-out infinite}
+.ol::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#8fc0f5;margin-right:9px;vertical-align:2px;box-shadow:0 0 10px #8fc0f5}
+.ol1{left:13%;top:30%}.ol2{right:14%;top:27%;animation-delay:1.2s}.ol3{left:16%;top:58%;animation-delay:2.1s}.ol4{right:12%;top:56%;animation-delay:.6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.corner{position:absolute;bottom:26px;font-size:12px;letter-spacing:3px;color:rgba(170,200,235,.55);z-index:2}
+.corner-l{left:34px}.corner-r{right:34px}
+@media(max-width:900px){.ol{display:none}.corner{display:none}}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.dir-row{flex-wrap:wrap}.scene h2{font-size:32px}.logo3d{font-size:92px}.stage3d{height:210px}}
 @media(max-width:900px){nav{gap:4px 18px}nav a{font-size:16px}}
 @media(max-width:760px){
