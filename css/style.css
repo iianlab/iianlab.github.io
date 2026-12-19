@@ -49,6 +49,11 @@ body.home nav a.active{font-weight:700;text-decoration:underline;text-underline-
  filter:drop-shadow(0 2px 0 #2a5a94) drop-shadow(0 4px 0 #24507f) drop-shadow(0 6px 0 #1d4470) drop-shadow(0 8px 0 #183a61) drop-shadow(0 10px 0 #143153) drop-shadow(0 13px 0 #102845) drop-shadow(0 16px 0 #0c1f38) drop-shadow(0 26px 34px rgba(0,0,0,.65)) drop-shadow(0 0 42px rgba(90,160,240,.35));
  transform-style:preserve-3d;animation:sway 7s ease-in-out infinite}
 .logo3d sup{font-size:64px}
+.logo3d-wrap{position:relative;transform-style:preserve-3d;cursor:grab;user-select:none}
+.logo3d-wrap:active{cursor:grabbing}
+.logo3d-layer{position:absolute;inset:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:190px;letter-spacing:6px;line-height:1;color:#14365e;pointer-events:none}
+.logo3d-layer sup{font-size:64px}
+.drag-hint{margin-top:14px;font-size:12px;letter-spacing:4px;color:rgba(170,200,235,.5)}
 .logo3d-sub{margin-top:34px;position:relative;z-index:3;font-size:17px;letter-spacing:14px;color:rgba(190,216,246,.85);text-indent:14px}
 .ring{position:absolute;left:50%;top:50%;border:1px solid rgba(130,180,235,.38);border-radius:50%;pointer-events:none}
 .r1{width:560px;height:190px;transform:translate(-50%,-50%) rotate(-9deg);animation:orbit 16s linear infinite}
