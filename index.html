@@ -44,13 +44,13 @@ body.home nav a.active{font-weight:700;text-decoration:underline;text-underline-
   linear-gradient(180deg,#04070f 0%,#060d1c 55%,#02040a 100%)}
 .hero .lab-name{font-family:"Songti SC","SimSun",serif;font-size:40px;letter-spacing:5px;margin:0 0 14px;font-weight:700}
 .hero .lab-en{font-size:14px;letter-spacing:1.6px;color:rgba(255,255,255,.78);margin:0 0 34px}
-.hero .intro{max-width:860px;text-align:center;font-family:"Songti SC","SimSun",serif;font-size:19px;line-height:1.95;text-align:left;margin:0}
+.hero .intro{white-space:nowrap;font-size:clamp(13px,1.35vw,18px);max-width:none;max-width:860px;text-align:center;font-family:"Songti SC","SimSun",serif;font-size:19px;line-height:1.95;text-align:left;margin:0}
 .hero .intro strong{color:#bcd6f5}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .hero>*{position:relative;z-index:2}
 .hero .lab-name{animation:fadeUp 1.1s ease both}
 .hero .lab-en{animation:fadeUp 1.1s .25s ease both}
-.hero .intro{animation:fadeUp 1.1s .5s ease both}
+.hero .intro{white-space:nowrap;font-size:clamp(13px,1.35vw,18px);max-width:none;animation:fadeUp 1.1s .5s ease both}
 .hero .directions-line{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;animation:fadeUp 1.1s .8s ease both}
 .hero .directions-line span{border:1px solid rgba(160,195,235,.45);color:#cfe2f7;padding:7px 18px;border-radius:999px;font-size:14px;letter-spacing:2px;background:rgba(20,50,95,.28)}
 .stage3d{user-select:none;-webkit-user-select:none;position:relative;width:min(680px,90vw);height:300px;margin:auto auto 10px;perspective:900px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fadeUp 1.2s ease both}
@@ -157,7 +157,7 @@ body.home{background:#050d1a}
   .topbar-inner{flex-wrap:wrap;padding:10px 16px;gap:10px}
   .brand img{width:44px;height:44px}.brand-text .abbr{font-size:19px}.brand-text .full{display:none}
   nav{margin-left:0;width:100%;gap:2px 16px}nav a{font-size:15px;padding:4px 0}
-  .hero{padding-top:150px}.hero .lab-name{font-size:26px;letter-spacing:2px}.hero .intro{font-size:16px}
+  .hero{padding-top:150px}.hero .lab-name{font-size:26px;letter-spacing:2px}.hero .intro{white-space:nowrap;font-size:clamp(13px,1.35vw,18px);max-width:none;font-size:16px}
   .stage3d{height:210px}.logo3d{font-size:clamp(72px,24vw,110px);letter-spacing:2px}.logo3d sup{font-size:clamp(30px,10vw,46px)}
   .logo3d-sub{font-size:13px;letter-spacing:9px;text-indent:9px}
   .r1{width:min(420px,92vw);height:150px}.r2{width:min(470px,98vw);height:180px}
@@ -188,7 +188,7 @@ body.home{background:#050d1a}
     </nav>
   </div>
 </header>
-<section class="hero"><canvas id="scene3d" style="width:min(860px,94vw);height:340px;display:block;margin:auto"></canvas><div class="stage3d" id="stage3d" style="display:none"><div class="ring r1"></div><div class="ring r2"></div><div class="logo3d-wrap" id="logo3dWrap"><div class="logo3d">I<sup>2</sup>AN</div></div><div class="logo3d-sub">LABORATORY</div></div><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">依托沈阳工业大学，聚焦工业智能物联网与芯片、智能感知、工业5G与智能制造标准化，开展基础研究与工程应用。欢迎本科生、硕士生与博士生加入。</p><svg class="net-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="42" x2="16" y2="30"/><line x1="50" y1="42" x2="85" y2="27"/><line x1="50" y1="42" x2="18" y2="58"/><line x1="50" y1="42" x2="86" y2="56"/></svg><div class="orbit-labels"><span class="ol ol1">工业智能物联网 · 芯片</span><span class="ol ol2">智能感知</span><span class="ol ol3">工业5G</span><span class="ol ol4">智能制造标准化</span></div><div class="corner corner-l">沈阳工业大学 · 人工智能学院</div><div class="corner corner-r">SHENYANG · CHINA</div><canvas id="net"></canvas></section>
+<section class="hero"><canvas id="scene3d" style="width:min(860px,94vw);height:340px;display:block;margin:auto"></canvas><div class="stage3d" id="stage3d" style="display:none"><div class="ring r1"></div><div class="ring r2"></div><div class="logo3d-wrap" id="logo3dWrap"><div class="logo3d">I<sup>2</sup>AN</div></div><div class="logo3d-sub">LABORATORY</div></div><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">依托沈阳工业大学，聚焦工业智能物联网与芯片、智能感知、工业5G与智能制造标准化，开展基础研究与工程应用，欢迎本科生、硕士生与博士生加入。</p><div class="corner corner-l">沈阳工业大学 · 人工智能学院</div><div class="corner corner-r">SHENYANG · CHINA</div><canvas id="net"></canvas></section>
 <div class="scroll-wrap"></div>
 <script>
 (function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,stars=[],pts=[],mx=0,my=0,tx=0,ty=0;
