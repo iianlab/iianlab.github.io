@@ -27,6 +27,8 @@ body.home nav a.active{font-weight:700;text-decoration:underline;text-underline-
 /* ===== 首页深色 Hero（仿 Peng 站主页一屏） ===== */
 .hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 40% 32% at 28% 38%,rgba(50,120,220,.34),transparent 70%),radial-gradient(ellipse 36% 30% at 74% 30%,rgba(40,180,200,.20),transparent 70%),radial-gradient(ellipse 44% 36% at 58% 72%,rgba(70,90,220,.22),transparent 70%);animation:aurora 13s ease-in-out infinite alternate;z-index:0}
 @keyframes aurora{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,3%) scale(1.12)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(110,170,240,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(110,170,240,.07) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,black,transparent 75%);animation:gridpulse 6s ease-in-out infinite alternate}
+@keyframes gridpulse{from{opacity:.45}to{opacity:1}}
 .hero{position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:110px;align-items:center;text-align:center;color:#fff;padding:130px 24px 9vh;
  background:
   radial-gradient(ellipse 46% 62% at 50% 42%, rgba(64,130,210,.55), rgba(20,50,100,.25) 55%, rgba(6,14,28,0) 78%),
@@ -51,7 +53,7 @@ body.home nav a.active{font-weight:700;text-decoration:underline;text-underline-
  filter:drop-shadow(0 2px 0 #2a5a94) drop-shadow(0 4px 0 #24507f) drop-shadow(0 6px 0 #1d4470) drop-shadow(0 8px 0 #183a61) drop-shadow(0 10px 0 #143153) drop-shadow(0 13px 0 #102845) drop-shadow(0 16px 0 #0c1f38) drop-shadow(0 26px 34px rgba(0,0,0,.65)) drop-shadow(0 0 42px rgba(90,160,240,.35));
  transform-style:preserve-3d;background-size:220% 100%;animation:shine 5.5s ease-in-out infinite}
 .logo3d sup{font-size:64px}
-.logo3d-wrap{position:relative;transform-style:preserve-3d;user-select:none;animation:autoSpin 7s ease-in-out infinite}
+.logo3d-wrap{position:relative;transform-style:preserve-3d;user-select:none;}
 .logo3d-wrap:active{cursor:grabbing}
 .logo3d-layer{position:absolute;inset:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:190px;letter-spacing:6px;line-height:1;color:#0d2a4d;pointer-events:none}
 .logo3d-layer sup{font-size:64px}
