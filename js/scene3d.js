@@ -18,9 +18,9 @@ group.add(letter([[0,0],[0.45,0],[0.62,0.75],[1.38,0.75],[1.55,0],[2,0],[1.25,2.
 group.add(letter([[0,0],[0.42,0],[0.42,1.55],[1.5,0],[1.95,0],[1.95,2.4],[1.53,2.4],[1.53,0.85],[0.45,2.4],[0,2.4]],2.15));
 var sup=letter([[0,0],[0.55,0],[0.55,0.22],[0.28,0.22],[0.55,0.55],[0.55,0.85],[0,0.85],[0,0.62],[0.3,0.62],[0,0.28]],-1.95,0.85); sup.position.y=0.95; group.add(sup);
 group.scale.setScalar(1.45);scene.add(group);
-var ring=new THREE.Mesh(new THREE.TorusGeometry(6.1,0.03,16,140),new THREE.MeshStandardMaterial({color:0x7fb2e5,metalness:0.9,roughness:0.3}));
-ring.position.y=0.55;ring.rotation.x=Math.PI/2.25; scene.add(ring);
-var ring2=ring.clone(); ring2.scale.setScalar(1.12); ring2.position.y=0.55;ring2.rotation.x=Math.PI/1.9; ring2.rotation.y=0.4; scene.add(ring2);
+var ring=new THREE.Mesh(new THREE.TorusGeometry(5.3,0.03,16,140),new THREE.MeshStandardMaterial({color:0x7fb2e5,metalness:0.9,roughness:0.3}));
+ring.position.y=1.05;ring.position.z=-0.9;ring.rotation.x=Math.PI/2.25; scene.add(ring);
+var ring2=ring.clone(); ring2.scale.setScalar(1.12); ring2.position.y=1.05;ring2.position.z=-0.9;ring2.rotation.x=Math.PI/1.9; ring2.rotation.y=0.4; scene.add(ring2);
 // particle network
 var N=260,pos=new Float32Array(N*3),pts=[];
 for(var i=0;i<N;i++){var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),r=5.6+Math.random()*1.6;
@@ -41,13 +41,13 @@ var streams=new THREE.Points(sg,new THREE.PointsMaterial({color:0x7fd0ff,size:0.
 var core=new THREE.Mesh(new THREE.IcosahedronGeometry(3.4,1),new THREE.MeshBasicMaterial({color:0x3d7ac2,wireframe:true,transparent:true,opacity:0.16}));
 core.position.y=0.55;
 var glow=new THREE.Mesh(new THREE.CircleGeometry(3.1,48),new THREE.MeshBasicMaterial({color:0x2a6ac0,transparent:true,opacity:0.20}));
-glow.position.set(0,0.55,-2.2);scene.add(glow);
+glow.position.set(0,1.05,-2.2);scene.add(glow);
 var mx=0,my=0;addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;});
 var t0=performance.now();
 (function anim(now){requestAnimationFrame(anim);var t=(now-t0)/1000;
 group.rotation.y=Math.sin(t*0.55)*0.55+mx*0.5;
 group.rotation.x=Math.cos(t*0.55)*0.12-my*0.3;
-group.position.y=0.55+Math.sin(t*0.9)*0.14;
+group.position.y=1.05+Math.sin(t*0.9)*0.14;
 ring.rotation.z=t*0.25;ring.rotation.y=Math.sin(t*0.4)*0.6;ring.rotation.x=Math.PI/2.25+Math.cos(t*0.33)*0.35;ring2.rotation.z=-t*0.18;ring2.rotation.y=Math.cos(t*0.36)*0.7;ring2.rotation.x=Math.PI/1.9+Math.sin(t*0.29)*0.4;
 points.rotation.y=t*0.05;lines.rotation.y=t*0.05;
 camera.position.x=mx*1.4;camera.position.y=0.6-my*1.0;camera.lookAt(0,0,0);
