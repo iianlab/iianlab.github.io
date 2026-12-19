@@ -37,7 +37,7 @@ var SN=420,spos=new Float32Array(SN*3),sdat=[];
 for(var i=0;i<SN;i++){var lane=(Math.floor(Math.random()*25)-12)*0.9;sdat.push({x:lane+(Math.random()-0.5)*0.25,y:(Math.random()-0.5)*13,z:-4-Math.random()*3,v:1.0+Math.random()*2.6});}
 var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(spos,3));
 var streams=new THREE.Points(sg,new THREE.PointsMaterial({color:0x7fd0ff,size:0.07,transparent:true,opacity:0.85}));
-scene.add(streams);
+/* streams removed: word rain on sides */
 var mx=0,my=0;addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;});
 var t0=performance.now();
 (function anim(now){requestAnimationFrame(anim);var t=(now-t0)/1000;
