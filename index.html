@@ -188,7 +188,7 @@ body.home{background:#050d1a}
     </nav>
   </div>
 </header>
-<section class="hero"><div class="stage3d" id="stage3d"><div class="ring r1"></div><div class="ring r2"></div><div class="logo3d-wrap" id="logo3dWrap"><div class="logo3d">I<sup>2</sup>AN</div></div><div class="logo3d-sub">LABORATORY</div></div><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">依托沈阳工业大学，聚焦工业智能物联网与芯片、智能感知、工业5G与智能制造标准化，开展基础研究与工程应用。欢迎本科生、硕士生与博士生加入。</p><svg class="net-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="42" x2="16" y2="30"/><line x1="50" y1="42" x2="85" y2="27"/><line x1="50" y1="42" x2="18" y2="58"/><line x1="50" y1="42" x2="86" y2="56"/></svg><div class="orbit-labels"><span class="ol ol1">工业智能物联网 · 芯片</span><span class="ol ol2">智能感知</span><span class="ol ol3">工业5G</span><span class="ol ol4">智能制造标准化</span></div><div class="corner corner-l">沈阳工业大学 · 人工智能学院</div><div class="corner corner-r">SHENYANG · CHINA</div><canvas id="net"></canvas></section>
+<section class="hero"><canvas id="scene3d" style="width:min(860px,94vw);height:340px;display:block;margin:auto"></canvas><div class="stage3d" id="stage3d" style="display:none"><div class="ring r1"></div><div class="ring r2"></div><div class="logo3d-wrap" id="logo3dWrap"><div class="logo3d">I<sup>2</sup>AN</div></div><div class="logo3d-sub">LABORATORY</div></div><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">依托沈阳工业大学，聚焦工业智能物联网与芯片、智能感知、工业5G与智能制造标准化，开展基础研究与工程应用。欢迎本科生、硕士生与博士生加入。</p><svg class="net-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="42" x2="16" y2="30"/><line x1="50" y1="42" x2="85" y2="27"/><line x1="50" y1="42" x2="18" y2="58"/><line x1="50" y1="42" x2="86" y2="56"/></svg><div class="orbit-labels"><span class="ol ol1">工业智能物联网 · 芯片</span><span class="ol ol2">智能感知</span><span class="ol ol3">工业5G</span><span class="ol ol4">智能制造标准化</span></div><div class="corner corner-l">沈阳工业大学 · 人工智能学院</div><div class="corner corner-r">SHENYANG · CHINA</div><canvas id="net"></canvas></section>
 <div class="scroll-wrap"></div>
 <script>
 (function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,stars=[],pts=[],mx=0,my=0,tx=0,ty=0;
@@ -245,5 +245,5 @@ function trs(){tc.width=innerWidth;tc.height=innerHeight;}trs();addEventListener
  requestAnimationFrame(tt);})();
 })();
 </script>
-</body>
+<script src="js/three.min.js"></script><script src="js/scene3d.js"></script></body>
 </html>
