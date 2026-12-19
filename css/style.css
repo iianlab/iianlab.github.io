@@ -9,7 +9,7 @@ a:hover{text-decoration:underline}
 .topbar-inner{max-width:none;margin:0;padding:12px 24px;display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:12px;flex:none;color:inherit}
 .brand:hover{text-decoration:none}
-.brand img{width:auto;height:56px;display:block}
+.brand img{width:auto;height:62px;display:block}
 .brand-text{line-height:1.25}
 .brand-text .abbr{font-family:"Songti SC","SimSun",serif;font-size:23px;color:var(--blue-dark);letter-spacing:.5px}
 .brand-text .abbr sup{font-size:13px}
