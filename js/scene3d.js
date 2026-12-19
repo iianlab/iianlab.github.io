@@ -19,8 +19,8 @@ group.add(letter([[0,0],[0.42,0],[0.42,1.55],[1.5,0],[1.95,0],[1.95,2.4],[1.53,2
 var sup=letter([[0,0],[0.55,0],[0.55,0.22],[0.28,0.22],[0.55,0.55],[0.55,0.85],[0,0.85],[0,0.62],[0.3,0.62],[0,0.28]],-1.95,0.85); sup.position.y=0.95; group.add(sup);
 group.scale.setScalar(1.45);scene.add(group);
 var ring=new THREE.Mesh(new THREE.TorusGeometry(5.3,0.03,16,140),new THREE.MeshStandardMaterial({color:0x7fb2e5,metalness:0.9,roughness:0.3}));
-ring.position.y=1.05;ring.position.z=-0.9;ring.rotation.x=Math.PI/2.25; scene.add(ring);
-var ring2=ring.clone(); ring2.scale.setScalar(1.12); ring2.position.y=1.05;ring2.position.z=-0.9;ring2.rotation.x=Math.PI/1.9; ring2.rotation.y=0.4; scene.add(ring2);
+ring.position.y=1.05;ring.position.z=-0.9;ring.rotation.x=Math.PI/2.25; /* ring removed */
+var ring2=ring.clone(); ring2.scale.setScalar(1.12); ring2.position.y=1.05;ring2.position.z=-0.9;ring2.rotation.x=Math.PI/1.9; ring2.rotation.y=0.4; /* ring2 removed */
 // particle network
 var N=260,pos=new Float32Array(N*3),pts=[];
 for(var i=0;i<N;i++){var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),r=5.6+Math.random()*1.6;
