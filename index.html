@@ -6,7 +6,7 @@
 <title>主页 - 工业智能自主网络技术创新应用实验室</title>
 <meta name="description" content="沈阳工业大学工业智能自主网络技术创新应用实验室（I²AN Lab）主页">
 <link rel="icon" href="assets/logo-transparent.png" type="image/png">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body class="home">
 <header class="topbar">
@@ -64,9 +64,7 @@ if(st){addEventListener('mousemove',function(e){
  var dx=(e.clientX/innerWidth-.5)*16,dy=(e.clientY/innerHeight-.5)*-10;
  st.style.transform='rotateY('+dx+'deg) rotateX('+dy+'deg)';});}
 var wrap=document.getElementById('logo3dWrap');
-if(wrap){for(var i=1;i<=7;i++){var L=document.createElement('div');L.className='logo3d-layer';
- L.innerHTML='I<sup>2</sup>AN';L.style.transform='translateZ('+(-i*1.4)+'px)';
- L.style.opacity=.55-i*.06;wrap.appendChild(L);}
+if(wrap){}
  }
 /* mouse light trail */
 var trail=[];
