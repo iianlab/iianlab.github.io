@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>主页 - 工业智能自主网络技术创新应用实验室</title>
 <meta name="description" content="沈阳工业大学工业智能自主网络技术创新应用实验室（I²AN Lab）主页">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="icon" href="assets/logo-transparent.png" type="image/png">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body class="home">
 <header class="topbar">
@@ -29,8 +29,24 @@
     </nav>
   </div>
 </header>
-<section class="hero"><div class="stage3d" id="stage3d"><div class="ring r1"></div><div class="ring r2"></div><div class="logo3d">I<sup>2</sup>AN</div><div class="logo3d-sub">LABORATORY</div></div><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">工业智能自主网络技术创新应用实验室（<strong>I<sup>2</sup>AN Lab</strong>）依托沈阳工业大学，围绕<strong>工业智能物联网及芯片技术、智能感知技术、工业5G技术、智能制造技术标准化</strong>等方向开展基础研究与工程应用，承担国家重点研发计划、国家自然科学基金及企业横向项目多项。实验室欢迎对工业智能、物联网与工业网络方向感兴趣的本科生与研究生加入。</p><div class="directions-line"><span>工业智能物联网及芯片技术</span><span>智能感知技术</span><span>工业5G技术</span><span>智能制造技术标准化</span></div><canvas id="net"></canvas></section>
-
+<section class="hero"><div class="stage3d" id="stage3d"><div class="ring r1"></div><div class="ring r2"></div><div class="logo3d">I<sup>2</sup>AN</div><div class="logo3d-sub">LABORATORY</div></div><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">工业智能自主网络技术创新应用实验室（<strong>I<sup>2</sup>AN Lab</strong>）依托沈阳工业大学，围绕<strong>工业智能物联网及芯片技术、智能感知技术、工业5G技术、智能制造技术标准化</strong>等方向开展基础研究与工程应用，承担国家重点研发计划、国家自然科学基金及企业横向项目多项。实验室欢迎对工业智能、物联网与工业网络方向感兴趣的本科生、硕士生与博士生加入。</p><div class="directions-line"><span>工业智能物联网及芯片技术</span><span>智能感知技术</span><span>工业5G技术</span><span>智能制造技术标准化</span></div><canvas id="net"></canvas></section>
+<div class="scroll-wrap"><section class="scene reveal"><p class="kicker">RESEARCH</p><h2>研究方向</h2>
+<div class="dir-rows">
+<div class="dir-row"><span class="no">01</span><h3>工业智能物联网及芯片技术</h3><p>面向工业场景的智能物联系统与专用芯片技术研究。</p></div>
+<div class="dir-row"><span class="no">02</span><h3>智能感知技术</h3><p>工业环境下的多源信息感知、融合与智能处理。</p></div>
+<div class="dir-row"><span class="no">03</span><h3>工业5G技术</h3><p>5G与工业网络融合、自主组网与可靠通信技术。</p></div>
+<div class="dir-row"><span class="no">04</span><h3>智能制造技术标准化</h3><p>参与国际、国家与行业标准制定，推动技术成果规范化应用。</p></div>
+</div></section>
+<section class="scene reveal"><p class="kicker">ACHIEVEMENTS</p><h2>科研积累</h2>
+<div class="stats">
+<div class="stat"><b>50+</b><span>发表期刊与会议论文</span></div>
+<div class="stat"><b>57</b><span>授权国际与国家专利</span></div>
+<div class="stat"><b>40+</b><span>参与制定的各类标准</span></div>
+<div class="stat"><b>20+</b><span>主持与参与重大项目</span></div>
+</div></section>
+<section class="scene join reveal"><p class="kicker">JOIN US</p><h2>欢迎加入 I²AN Lab</h2>
+<p style="margin:0 auto">实验室欢迎对工业智能、物联网、智能感知与工业网络方向感兴趣的本科生、硕士生与博士生加入，与我们一起探索工业智能自主网络的未来。</p>
+<a class="cta" href="teachers.html">联系导师</a></section></div>
 <script>
 (function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
 function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
@@ -48,7 +64,14 @@ resize();addEventListener('resize',resize);
 var st=document.getElementById('stage3d');
 if(st){addEventListener('mousemove',function(e){
  var dx=(e.clientX/innerWidth-.5)*18,dy=(e.clientY/innerHeight-.5)*-12;
- st.style.transform='rotateY('+dx+'deg) rotateX('+dy+'deg)';});}})();
+ st.style.transform='rotateY('+dx+'deg) rotateX('+dy+'deg)';});}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.18});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+var hero=document.querySelector('.hero');
+addEventListener('scroll',function(){var y=scrollY,h=innerHeight;
+ if(st&&y<h){var k=y/h;st.style.opacity=1-k*.85;st.style.filter='blur('+(k*6)+'px)';}
+ if(hero&&y<h){hero.style.backgroundPosition='50% '+(y*.35)+'px';}},{passive:true});
+})();
 </script>
 </body>
 </html>
