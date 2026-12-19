@@ -6,7 +6,7 @@
 <title>主页 - 工业智能自主网络技术创新应用实验室</title>
 <meta name="description" content="沈阳工业大学工业智能自主网络技术创新应用实验室（I²AN Lab）主页">
 <link rel="icon" href="assets/logo-transparent.png" type="image/png">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body class="home">
 <header class="topbar">
@@ -29,7 +29,7 @@
     </nav>
   </div>
 </header>
-<section class="hero"><div class="stage3d" id="stage3d"><div class="ring r1"></div><div class="ring r2"></div><div class="logo3d-wrap" id="logo3dWrap"><div class="logo3d">I<sup>2</sup>AN</div></div><div class="logo3d-sub">LABORATORY</div></div><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">依托沈阳工业大学，聚焦工业智能物联网与芯片、智能感知、工业5G与智能制造标准化，开展基础研究与工程应用。欢迎本科生、硕士生与博士生加入。</p><div class="orbit-labels"><span class="ol ol1">工业智能物联网 · 芯片</span><span class="ol ol2">智能感知</span><span class="ol ol3">工业5G</span><span class="ol ol4">智能制造标准化</span></div><div class="corner corner-l">沈阳工业大学 · 人工智能学院</div><div class="corner corner-r">SHENYANG · CHINA</div><canvas id="net"></canvas></section>
+<section class="hero"><div class="stage3d" id="stage3d"><div class="ring r1"></div><div class="ring r2"></div><div class="logo3d-wrap" id="logo3dWrap"><div class="logo3d">I<sup>2</sup>AN</div></div><div class="logo3d-sub">LABORATORY</div><div class="abbr-expand"><b>I</b>ndustrial <b>I</b>ntelligent <b>A</b>utonomous <b>N</b>etwork</div></div><h1 class="lab-name">工业智能自主网络技术创新应用实验室</h1><p class="lab-en">INDUSTRIAL INTELLIGENT AUTONOMOUS NETWORK TECHNOLOGY INNOVATION APPLICATION LABORATORY</p><p class="intro">依托沈阳工业大学，聚焦工业智能物联网与芯片、智能感知、工业5G与智能制造标准化，开展基础研究与工程应用。欢迎本科生、硕士生与博士生加入。</p><div class="orbit-labels"><span class="ol ol1">工业智能物联网 · 芯片</span><span class="ol ol2">智能感知</span><span class="ol ol3">工业5G</span><span class="ol ol4">智能制造标准化</span></div><div class="corner corner-l">沈阳工业大学 · 人工智能学院</div><div class="corner corner-r">SHENYANG · CHINA</div><canvas id="net"></canvas></section>
 <div class="scroll-wrap"></div>
 <script>
 (function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,stars=[],pts=[],mx=0,my=0,tx=0,ty=0;
@@ -64,9 +64,9 @@ if(st){addEventListener('mousemove',function(e){
  var dx=(e.clientX/innerWidth-.5)*16,dy=(e.clientY/innerHeight-.5)*-10;
  st.style.transform='rotateY('+dx+'deg) rotateX('+dy+'deg)';});}
 var wrap=document.getElementById('logo3dWrap');
-if(wrap){for(var i=1;i<=14;i++){var L=document.createElement('div');L.className='logo3d-layer';
- L.innerHTML='I<sup>2</sup>AN';L.style.transform='translateZ('+(-i*2.2)+'px)';
- L.style.opacity=1-i*.045;wrap.appendChild(L);}
+if(wrap){for(var i=1;i<=7;i++){var L=document.createElement('div');L.className='logo3d-layer';
+ L.innerHTML='I<sup>2</sup>AN';L.style.transform='translateZ('+(-i*1.4)+'px)';
+ L.style.opacity=.55-i*.06;wrap.appendChild(L);}
  }
 /* mouse light trail */
 var trail=[];
